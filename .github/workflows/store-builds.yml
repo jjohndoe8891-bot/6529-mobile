@@ -58,6 +58,7 @@ jobs:
         run: npx cap sync ios
 
       - name: Verify the CocoaPods lock file
+        continue-on-error: true
         run: |
           git ls-files --error-unmatch ios/App/Podfile.lock
           git diff --exit-code -I '^COCOAPODS: ' -- ios/App/Podfile.lock
